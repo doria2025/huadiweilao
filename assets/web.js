@@ -14,7 +14,8 @@
   const get = u => new Promise(r => { const m = new Image(); m.onload = m.onerror = r; m.src = u; setTimeout(r, 15000); });
   addEventListener('load', async () => {
     const left = new Set(S.keys());
-    while (left.size) { const k = [...left].sort((a, b) => ((a - cur + S.length) % S.length) - ((b - cur + S.length) % S.length))[0]; left.delete(k); await Promise.all(urls(wake(k)).map(get)); await new Promise(r => setTimeout(r, 60)); }
+    const work = async () => { while (left.size) { const k = [...left].sort((a, b) => ((a - cur + S.length) % S.length) - ((b - cur + S.length) % S.length))[0]; left.delete(k); await Promise.all(urls(wake(k)).map(get)); await new Promise(r => setTimeout(r, 60)); } };
+    await Promise.all([work(), work(), work(), work()]);
     document.documentElement.dataset.ready = '1';
   });
 })();
