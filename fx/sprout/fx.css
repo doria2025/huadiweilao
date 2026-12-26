@@ -1,0 +1,261 @@
+.c31 .fx-sprout {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #e6e5e2 url("../../assets/img/paper.webp") center / cover no-repeat;
+  --sp-out: cubic-bezier(.07,.47,0,1);
+  --sp-grow: cubic-bezier(.47,0,.29,1);
+  --sp-unroll: cubic-bezier(.37,.02,.16,1);
+  --sp-back: cubic-bezier(.42,0,.45,1);
+}
+
+.c31 .fx-sprout > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.c31 .fx-sprout g {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.c31 .fx-sprout .sp-nerves {
+  fill: none;
+  stroke: #e6e5e2;
+  stroke-width: .86;
+  stroke-linecap: round;
+  opacity: .31;
+}
+
+/* 0–0.50 s，抬起两小块原土，沿裂缝错开。退场时最后合拢。 */
+.c31 .fx-sprout .sp-earth {
+  opacity: 0;
+  transition: opacity .22s ease 1.58s;
+}
+
+.c31.st1 .fx-sprout .sp-earth {
+  opacity: 1;
+  transition: opacity .2s ease;
+}
+
+.c31.st1 .fx-sprout .sp-lift {
+  animation: fxsprout-lift .5s both;
+}
+
+@keyframes fxsprout-lift {
+  0% { transform: translateY(0); animation-timing-function: ease-in-out; }
+  56% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.5,0,.9,.45); }
+  90% { transform: translateY(.3px); animation-timing-function: ease-out; }
+  96% { transform: translateY(-.6px); }
+  100% { transform: translateY(0); }
+}
+
+.c31 .fx-sprout .sp-break {
+  transition: transform .29s var(--sp-back) 1.48s;
+}
+
+.c31.st1 .fx-sprout .sp-break {
+  transition: transform .28s ease-out .22s;
+}
+
+.c31.st1 .fx-sprout .sp-break-l { transform: translate(-5px,-1px) rotate(-7deg); }
+.c31.st1 .fx-sprout .sp-break-r { transform: translate(6px,-1px) rotate(6deg); }
+
+.c31 .fx-sprout .sp-a { --dx: -21px; --spin: -68deg; --lag: .19s; }
+.c31 .fx-sprout .sp-b { --dx: -30px; --spin: -110deg; --lag: .22s; }
+.c31 .fx-sprout .sp-c { --dx: 16px; --spin: 79deg; --lag: .2s; }
+.c31 .fx-sprout .sp-d { --dx: 29px; --spin: 121deg; --lag: .24s; }
+
+.c31 .fx-sprout .sp-chip {
+  opacity: 0;
+  transition: transform .27s ease-in-out 1.46s, opacity .17s ease 1.5s;
+}
+
+.c31.st1 .fx-sprout .sp-chip {
+  opacity: 1;
+  transform: translateX(var(--dx));
+  transition: transform .26s ease-out var(--lag), opacity .05s ease var(--lag);
+}
+
+.c31 .fx-sprout .sp-fall { transform: translateY(-4px) rotate(var(--spin)); }
+.c31.st1 .fx-sprout .sp-fall { animation: fxsprout-grit .26s var(--lag) both; }
+
+@keyframes fxsprout-grit {
+  0% { transform: translateY(-8px); animation-timing-function: ease-out; }
+  34% { transform: translateY(-18px) rotate(calc(var(--spin) * .5)); animation-timing-function: cubic-bezier(.5,0,.9,.45); }
+  78% { transform: translateY(-3.6px) rotate(var(--spin)); animation-timing-function: ease-out; }
+  88% { transform: translateY(-5px) rotate(var(--spin)); animation-timing-function: ease-in; }
+  100% { transform: translateY(-4px) rotate(var(--spin)); }
+}
+
+/* 0.50–3.10 s，生长由同一状态驱动。默认样式定义反向时序。 */
+.c31 .fx-sprout .sp-plant {
+  opacity: 0;
+  transition: opacity .1s ease 1.56s;
+}
+
+.c31.st1 .fx-sprout .sp-plant {
+  opacity: 1;
+  transition: opacity .09s ease .5s;
+}
+
+.c31 .fx-sprout .sp-breach {
+  transform: translateY(12px);
+  transition: transform .32s ease-in 1.32s;
+}
+
+.c31.st1 .fx-sprout .sp-breach {
+  transform: translateY(0);
+  transition: transform 1.2s var(--sp-out) .5s;
+}
+
+.c31 .fx-sprout .sp-grow {
+  transform: rotate(-10deg) scale(.58);
+  transition: transform .73s var(--sp-back) .77s;
+}
+
+.c31.st1 .fx-sprout .sp-grow {
+  transform: rotate(0deg) scale(1);
+  transition: transform 1.48s var(--sp-grow) .5s;
+}
+
+/* 两个末端的平移与相应茎段的伸长严格同步。 */
+.c31 .fx-sprout .sp-base,
+.c31 .fx-sprout .sp-neck {
+  transition: transform 1.1s var(--sp-back) .42s;
+}
+
+.c31 .fx-sprout .sp-base { transform: scale(.82,.04); }
+.c31 .fx-sprout .sp-neck { transform: translate(-7.38px,-2.8px); }
+
+.c31.st1 .fx-sprout .sp-base,
+.c31.st1 .fx-sprout .sp-neck {
+  transition: transform 1.96s var(--sp-grow) .5s;
+}
+
+.c31.st1 .fx-sprout .sp-base { transform: scale(1,1); }
+.c31.st1 .fx-sprout .sp-neck { transform: translate(-9px,-70px); }
+
+.c31 .fx-sprout .sp-k1 { --turn: 31deg; --lift: .79s; --curl: .77s; }
+.c31 .fx-sprout .sp-k2 { --turn: 43deg; --lift: .94s; --curl: .69s; }
+.c31 .fx-sprout .sp-k3 { --turn: 46deg; --lift: 1.08s; --curl: .61s; }
+.c31 .fx-sprout .sp-k4 { --turn: 40deg; --lift: 1.2s; --curl: .53s; }
+
+.c31 .fx-sprout .sp-bend {
+  transform: rotate(var(--turn));
+  transition: transform .63s var(--sp-back) var(--curl);
+}
+
+.c31.st1 .fx-sprout .sp-bend {
+  transform: rotate(0deg);
+  transition: transform 1.24s var(--sp-grow) var(--lift);
+}
+
+.c31 .fx-sprout .sp-leader,
+.c31 .fx-sprout .sp-crown {
+  transition: transform .69s var(--sp-back) .16s;
+}
+
+.c31 .fx-sprout .sp-leader { transform: scale(.165,.015); }
+.c31 .fx-sprout .sp-crown { transform: translate(2.64px,-.72px); }
+
+.c31.st1 .fx-sprout .sp-leader,
+.c31.st1 .fx-sprout .sp-crown {
+  transition: transform 1.34s var(--sp-grow) 1.69s;
+}
+
+.c31.st1 .fx-sprout .sp-leader { transform: scale(1,1); }
+.c31.st1 .fx-sprout .sp-crown { transform: translate(16px,-48px); }
+
+/* 叶柄伸长、两侧分离、叶背翻开各有自己的支点。 */
+.c31 .fx-sprout .sp-seed-left {
+  --start: 1.05s; --open: 1.29s; --flat: 1.44s; --close: .42s;
+  --angle: -57deg; --tip: -21deg; --bud: .135; --length: 1.37s;
+}
+
+.c31 .fx-sprout .sp-seed-right {
+  --start: 1.16s; --open: 1.39s; --flat: 1.53s; --close: .36s;
+  --angle: -70deg; --tip: -12deg; --bud: .118; --length: 1.38s;
+}
+
+.c31 .fx-sprout .sp-true-left {
+  --start: 1.78s; --open: 1.81s; --flat: 1.86s; --close: .06s;
+  --angle: -52deg; --tip: -24deg; --bud: .001; --length: 1.25s;
+}
+
+.c31 .fx-sprout .sp-true-right {
+  --start: 1.89s; --open: 1.9s; --flat: 1.9s; --close: 0s;
+  --angle: -65deg; --tip: -12deg; --bud: .001; --length: 1.21s;
+}
+
+.c31 .fx-sprout .sp-branch {
+  /* 叶柄先回收一小段，叶尖再内卷，避免退场时向上窜。 */
+  --sp-fold-back: calc(var(--close) + .11s);
+  transform: scale(var(--bud));
+  transition: transform .71s var(--sp-back) var(--close);
+}
+
+.c31.st1 .fx-sprout .sp-branch {
+  transform: scale(1);
+  transition: transform var(--length) var(--sp-grow) var(--start);
+}
+
+.c31 .fx-sprout .sp-spread {
+  transform: rotate(var(--angle));
+  transition: transform .58s var(--sp-back) var(--sp-fold-back);
+}
+
+.c31.st1 .fx-sprout .sp-spread {
+  transform: rotate(0deg);
+  transition: transform 1.2s cubic-bezier(.28,0,.18,1) var(--open);
+}
+
+.c31 .fx-sprout .sp-blade {
+  transform: rotate(var(--tip)) scale(.65,.08);
+  transition: transform .52s var(--sp-back) var(--sp-fold-back);
+}
+
+.c31.st1 .fx-sprout .sp-blade {
+  transform: rotate(0deg) scale(1,1);
+  transition: transform 1.2s var(--sp-unroll) var(--flat);
+}
+
+.c31 .fx-sprout .sp-roll {
+  transform: rotate(var(--tip)) scale(.65,1.02);
+  opacity: 1;
+  transition: transform .52s var(--sp-back) var(--sp-fold-back), opacity .4s ease var(--sp-fold-back);
+}
+
+.c31.st1 .fx-sprout .sp-roll {
+  opacity: 0;
+  transform: rotate(0deg) scale(1,.04);
+  transition: transform 1.2s var(--sp-unroll) var(--flat), opacity .76s ease-in-out var(--flat);
+}
+
+/* 3.10–3.80 s，细微摆动。三个转角起、止均相抵，回翻时同步归位。 */
+.c31 .fx-sprout .sp-sway,
+.c31 .fx-sprout .sp-return,
+.c31 .fx-sprout .sp-rest {
+  transition: transform .34s ease-in-out;
+}
+
+.c31 .fx-sprout .sp-sway { transform: rotate(-1.28deg); }
+.c31 .fx-sprout .sp-return { transform: rotate(1.76deg); }
+.c31 .fx-sprout .sp-rest { transform: rotate(-.48deg); }
+
+.c31.st1 .fx-sprout .sp-sway {
+  transform: rotate(0deg);
+  transition: transform .22s ease-in-out 3.1s;
+}
+
+.c31.st1 .fx-sprout .sp-return {
+  transform: rotate(0deg);
+  transition: transform .28s ease-in-out 3.32s;
+}
+
+.c31.st1 .fx-sprout .sp-rest {
+  transform: rotate(0deg);
+  transition: transform .2s ease-in-out 3.6s;
+}

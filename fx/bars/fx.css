@@ -1,0 +1,213 @@
+.c20 .fx-bars {
+  --enter: cubic-bezier(.07,.47,0,1);
+  --gravity: cubic-bezier(.5,0,.9,.45);
+  --fall: 540ms;
+  --settle: 140ms;
+  --lock-start: calc(720ms + var(--fall) + var(--settle));
+  --lock-fall: 300ms;
+  --lock-hit: calc(var(--lock-start) + var(--lock-fall));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 九根方钢共占 1080px，中心距 131.75px，底端在 y=1010。 */
+.c20 .fx-bars .bars-row {
+  position: absolute;
+  left: 420px;
+  top: 160px;
+  width: 1080px;
+  height: 850px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.c20 .fx-bars .bars-slot {
+  --hit: calc(var(--at) + var(--fall));
+  position: relative;
+  flex: 0 0 26px;
+}
+
+.c20 .fx-bars .bars-drop {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-1024px);
+  transition: transform 480ms cubic-bezier(.45,0,.75,.35) 80ms;
+}
+
+.c20.st1 .fx-bars .bars-drop {
+  transform: translateY(0);
+  transition: transform var(--fall) var(--gravity) var(--at);
+}
+
+/* 窄投影随方钢一起落下，背景和人物由下面的图层提供。 */
+.c20 .fx-bars .bars-drop::before {
+  content: "";
+  position: absolute;
+  inset: 6px -13px 0 100%;
+  background: linear-gradient(90deg, rgb(0 0 0 / .32), rgb(0 0 0 / .12) 46%, transparent);
+}
+
+/* 左亮棱、平整正面、倒角和右暗面。斜向反射取自同一条跨栏杆的渐变。 */
+.c20 .fx-bars .bars-drop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #111113 1px, rgb(0 0 0 / .58) 2px, transparent 13px,
+      transparent calc(100% - 3px), #b2b1b0 100%),
+    linear-gradient(161deg, rgb(0 0 0 / .36), transparent 16%,
+      rgb(230 229 226 / .16) 23%, transparent 35%, rgb(0 0 0 / .19) 53%,
+      transparent 72%, rgb(230 229 226 / .08) 77%, rgb(0 0 0 / .36))
+      var(--slice) 0 / 1080px 100% no-repeat,
+    linear-gradient(90deg,
+      #37373a 1px, #e6e5e2 1px 2px, #aaa9a9 3px,
+      #79797b 3px, #707073 7px, #666669 17px,
+      #8b8b8d 18px, #abaab0 18px 19px,
+      #363639 19px, #29292c 22px, #202023 25px, #101012 25px);
+}
+
+/* 接触阴影留在承压面上，回弹时与杆脚短暂分离。 */
+.c20 .fx-bars .bars-slot::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  bottom: -5px;
+  width: 64px;
+  height: 11px;
+  background:
+    linear-gradient(90deg, transparent, #101012 12%, #101012 78%, transparent)
+      11px 4px / 38px 3px no-repeat,
+    radial-gradient(ellipse closest-side, rgb(0 0 0 / .88) 24%, transparent);
+  opacity: 0;
+  transition: opacity 70ms linear 80ms;
+}
+
+.c20.st1 .fx-bars .bars-slot::before {
+  opacity: 1;
+  transition: opacity 48ms linear calc(var(--hit) - 48ms);
+}
+
+.c20 .fx-bars .bars-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  background: linear-gradient(#09090b 4px, rgb(0 0 0 / .56) 7px, transparent);
+  opacity: 0;
+  transition: opacity 70ms linear;
+}
+
+.c20.st1 .fx-bars .bars-slot::after {
+  opacity: 1;
+  transition: opacity 45ms linear calc(var(--lock-hit) - 45ms);
+}
+
+/* 横梁两端各伸出 24px。下梁露出上表面，上梁露出底面。 */
+.c20 .fx-bars .bars-sill,
+.c20 .fx-bars .bars-lock {
+  position: absolute;
+  left: 396px;
+  width: 1128px;
+  height: 48px;
+}
+
+.c20 .fx-bars .bars-sill {
+  top: 1004px;
+  transform: translateY(92px);
+  transition: transform 260ms ease-in 300ms;
+}
+
+.c20.st1 .fx-bars .bars-sill {
+  transform: translateY(0);
+  transition: transform 420ms var(--enter);
+}
+
+.c20 .fx-bars .bars-sill::before {
+  content: "";
+  position: absolute;
+  inset: auto -30px -16px;
+  height: 30px;
+  background: radial-gradient(ellipse closest-side, rgb(0 0 0 / .82) 50%, transparent);
+  opacity: 0;
+  transition: opacity 240ms ease-in 300ms;
+}
+
+.c20.st1 .fx-bars .bars-sill::before {
+  opacity: 1;
+  transition: opacity 1.2s var(--enter);
+}
+
+.c20 .fx-bars .bars-lock {
+  top: 116px;
+  transform: translateY(-188px);
+  transition: transform 235ms ease-in;
+}
+
+.c20.st1 .fx-bars .bars-lock {
+  transform: translateY(0);
+  transition: transform var(--lock-fall) var(--gravity) var(--lock-start);
+}
+
+.c20 .fx-bars .bars-rail {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #252528 1px, #aaa9a8 1px 2px, transparent 3px,
+      transparent calc(100% - 7px), #242427 calc(100% - 6px), #101012),
+    linear-gradient(108deg, rgb(0 0 0 / .22), transparent 17%,
+      rgb(230 229 226 / .16) 34%, transparent 46%, rgb(0 0 0 / .19) 72%,
+      transparent 89%, rgb(0 0 0 / .24)),
+    var(--section);
+}
+
+.c20 .fx-bars .bars-sill .bars-rail {
+  --section: linear-gradient(#656567 1px, #89898a 1px, #a5a5a4 8px,
+    #e6e5e2 8px 9px, #848486 10px, #606063 11px,
+    #515154 27px, #414144 44px, #646466 45px, #17171a 46px);
+  --bolt-y: 20px;
+}
+
+.c20 .fx-bars .bars-lock .bars-rail {
+  --section: linear-gradient(#bcbcb9 1px, #deddda 1px 2px, #78787a 3px,
+    #636366 4px, #505053 26px, #444447 37px, #77777a 38px,
+    #222225 39px, #141416 46px, #09090b 47px);
+  --bolt-y: 12px;
+}
+
+/* 横梁两端的沉头铆钉。 */
+.c20 .fx-bars .bars-rail::before,
+.c20 .fx-bars .bars-rail::after {
+  content: "";
+  position: absolute;
+  top: var(--bolt-y);
+  width: 16px;
+  height: 16px;
+  background:
+    radial-gradient(circle at 45% 42%, #8c8c8e, #434346 4px, #27272a 5px, transparent 6px),
+    radial-gradient(circle, #111113 6px, #878789 7px, transparent 8px);
+}
+
+.c20 .fx-bars .bars-rail::before { left: 9px; }
+.c20 .fx-bars .bars-rail::after { right: 9px; }
+
+/* 下落和回收在外层，内层只负责触底后的一次微振。 */
+.c20.st1 .fx-bars .bars-drop::after {
+  --lift: -3px;
+  --shake: .65px;
+  animation: fxbars-impact var(--settle) linear var(--hit);
+}
+
+.c20.st1 .fx-bars .bars-lock .bars-rail {
+  --lift: -1.6px;
+  --shake: 0px;
+  animation: fxbars-impact var(--settle) linear var(--lock-hit);
+}
+
+@keyframes fxbars-impact {
+  0%   { transform: translate(0, 0); animation-timing-function: cubic-bezier(.18,.75,.45,1); }
+  38%  { transform: translate(var(--shake), var(--lift)); animation-timing-function: cubic-bezier(.5,0,.9,.45); }
+  84%  { transform: translate(calc(-.35 * var(--shake)), 0); }
+  100% { transform: translate(0, 0); }
+}

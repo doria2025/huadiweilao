@@ -1,0 +1,95 @@
+.c01 .fx-ring {
+  --ring-in: cubic-bezier(.07,.47,0,1);
+  --ring-step: 2.6s;
+  --ring-ease: cubic-bezier(.32,0,.64,1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.c01 .fx-ring .ring-floor {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.c01 .fx-ring .ring-open {
+  stroke-dashoffset: 2334.1;
+  transition: stroke-dashoffset 1.8s var(--ring-in);
+}
+
+.c01.st0 .fx-ring .ring-open {
+  stroke-dashoffset: 0;
+}
+
+.c01 .fx-ring .ring-carrier {
+  --ring-fade: 1.2s var(--ring-in);
+  position: absolute;
+  left: 960px;
+  top: 770px;
+  width: 0;
+  height: 0;
+}
+
+/* 遮罩和车轮同步从 11° 走到 -30°。左右旋转抵消，保留椭圆位移
+   x = 960 - 640 sin(θ)，y = 770 + 175 cos(θ)。 */
+.c01 .fx-ring .ring-travel {
+  opacity: 0;
+  transform-origin: 0 0;
+  transform: scaleY(.2734375) rotate(11deg) translateY(640px) rotate(-11deg) scaleY(3.657142857);
+  transition: transform var(--ring-step) var(--ring-ease),
+              opacity var(--ring-fade, 0s linear var(--ring-step));
+}
+
+.c01.st0 .fx-ring .ring-carrier {
+  opacity: 1;
+  transition-delay: 0s, .55s;
+}
+
+/* 封面可能在首次绘制前就带有 st0。 */
+@starting-style {
+  .c01.st0 .fx-ring .ring-open { stroke-dashoffset: 2334.1; }
+  .c01.st0 .fx-ring .ring-carrier { opacity: 0; }
+}
+
+.c01 .fx-ring .ring-rig {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+  /* 原图 1105 × 880。白轮底 (1067,877) 始终是局部原点，车身沿前沿转正。 */
+  transform: rotate(9deg) scale(.44) translate(-1067px,-877px);
+  transition: transform var(--ring-step) var(--ring-ease);
+}
+
+.c01 .fx-ring .ring-body {
+  transform-origin: 400px 875px;
+}
+
+.c01.st1 .fx-ring .ring-travel {
+  transform: scaleY(.2734375) rotate(-30deg) translateY(640px) rotate(30deg) scaleY(3.657142857);
+}
+
+/* 推车时启用前沿遮罩，回退到起点才隐藏，避免入场时轮下提前露出红漆。 */
+.c01.st1 .fx-ring .ring-floor .ring-travel {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.c01.st1 .fx-ring .ring-rig {
+  transform: rotate(-.85deg) scale(.476) translate(-1067px,-877px);
+}
+
+.c01.st1 .fx-ring .ring-body {
+  animation: fxring-stride var(--ring-step) ease-in-out;
+}
+
+/* 鞋跟固定，头部最大位移 875 × .476 × .008 ≈ 3.3px。 */
+@keyframes fxring-stride {
+  0%, 27%, 42%, 56%, 72%, 100% { transform: scaleY(1); }
+  16%, 49%, 82% { transform: scaleY(.9935); }
+  35%, 64% { transform: scaleY(.992); }
+}

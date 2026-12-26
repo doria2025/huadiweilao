@@ -1,0 +1,119 @@
+.c17 .fx-beam {
+  --beam-in: cubic-bezier(.07,.47,0,1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #030304;
+}
+
+.c17 .fx-beam > *,
+.c17 .fx-beam .beam-projection > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 退回时先关放映机，厅灯再回亮。 */
+.c17 .fx-beam .beam-house {
+  opacity: 1;
+  transition: opacity .72s ease .18s;
+}
+
+.c17 .fx-beam .beam-projection {
+  opacity: 0;
+  transition: opacity .38s ease-out;
+}
+
+.c17.st0 .fx-beam .beam-house {
+  opacity: .07;
+  transition: opacity 1s var(--beam-in);
+}
+
+.c17.st0 .fx-beam .beam-projection {
+  opacity: 1;
+  transition: opacity 1.6s var(--beam-in) 1s;
+}
+
+/* 同时挂载片段和 st0 时也保留起始帧。 */
+@starting-style {
+  .c17.st0 .fx-beam .beam-house { opacity: 1; }
+  .c17.st0 .fx-beam .beam-projection { opacity: 0; }
+}
+
+/* 光锥由镜头和幕面四角的外轮廓裁出。角向变化模拟束内明暗，
+   距镜头约 220px 起把亮度压低，给右半幅的正文留出对比度。 */
+.c17 .fx-beam .beam-cone {
+  height: 680px;
+  clip-path: polygon(1960px 60px, 120px 199px, 124px 648px, 1016px 680px);
+  background: conic-gradient(at 1960px 60px,
+    #e6e5e280 236.6deg, #e6e5e2a8 237.1deg, #e6e5e29c 238.8deg,
+    #e6e5e2b8 240.1deg, #e6e5e2ad 240.4deg, #e6e5e2d1 243.5deg,
+    #e6e5e2bd 245.6deg, #e6e5e2e0 246.4deg, #e6e5e2cf 246.9deg,
+    #f2f2f4f0 250.6deg, #f2f2f4ff 251.5deg, #f2f2f4e0 252.2deg,
+    #f2f2f4ec 254.4deg, #f2f2f4ce 257.5deg, #f2f2f4e3 258.4deg,
+    #f2f2f4bf 259.1deg, #e6e5e2aa 261.7deg, #e6e5e2bc 262.1deg,
+    #e6e5e291 264.8deg, #e6e5e29c 265.5deg, #e6e5e27a 265.8deg);
+  --beam-falloff: radial-gradient(circle at 1960px 60px,
+    #000 0, #000e 42px, #000a 78px, #0006 124px, #0004 179px,
+    #00000031 225px, #00000027 310px, #0000001e 540px,
+    #00000014 955px, #0000000b 1400px, #00000003 1860px);
+  -webkit-mask-image: var(--beam-falloff);
+  mask-image: var(--beam-falloff);
+}
+
+.c17 .fx-beam .beam-film {
+  left: 120px;
+  top: 170px;
+  width: 900px;
+  height: 510px;
+  animation: fxbeam-flicker 4.73s linear infinite paused;
+}
+
+/* 两端等亮、在峰值以下最多回落 2.7%。 */
+@keyframes fxbeam-flicker {
+  0%, 100% { opacity: .991; }
+  3%, 17.1%, 46%, 60.2%, 79.1%, 95% { opacity: .997; }
+  4.7%, 21%, 37.1%, 55%, 65.4%, 83% { opacity: .983; }
+  6%, 23.5%, 38%, 50.8%, 57.3%, 70%, 88.3% { opacity: 1; }
+  11.2%, 25.2%, 48.7%, 72.8%, 90.1% { opacity: .988; }
+  15.2%, 40.4%, 61.5%, 87.2% { opacity: .973; }
+  16%, 31%, 42.2%, 62.5%, 76.7%, 86% { opacity: .994; }
+}
+
+.c17 .fx-beam .beam-dust i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgb(230 229 226 / var(--light));
+  animation: fxbeam-drift var(--period) ease-in-out var(--phase) infinite paused;
+}
+
+.c17 .fx-beam .beam-dust i:nth-child(2n) { animation-direction: reverse; }
+.c17 .fx-beam .beam-dust i:nth-child(3n) { animation-name: fxbeam-eddy; }
+.c17 .fx-beam .beam-dust i:nth-child(5n) { height: calc(var(--size) * .67); }
+
+.c17.st0 .fx-beam .beam-dust i,
+.c17.st0 .fx-beam .beam-film {
+  animation-play-state: running;
+}
+
+@keyframes fxbeam-drift {
+  0%, 100% { transform: translate(0, 0); opacity: .7; }
+  21% { transform: translate(5px, -4px); opacity: .96; }
+  47% { transform: translate(12px, 3px); opacity: .52; }
+  68% { transform: translate(3px, 9px); opacity: .84; }
+  85% { transform: translate(-3px, 6px); opacity: .6; }
+}
+
+@keyframes fxbeam-eddy {
+  0%, 100% { transform: translate(0, 0); opacity: .56; }
+  24% { transform: translate(-7px, 7px); opacity: .94; }
+  49% { transform: translate(-14px, -1px); opacity: .78; }
+  77% { transform: translate(-6px, -9px); opacity: .43; }
+}
